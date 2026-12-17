@@ -1,446 +1,632 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="mediaqueries.css" />
-    <title>My Portfolio</title>
+    <title>Prajjwal Chauhan · Full Stack Developer</title>
+    <meta
+      name="description"
+      content="Prajjwal Rakesh Chauhan: Full Stack Developer at Caco Innovations building HelloStores, HRhub, AgentElephant and a WhatsApp sales platform. Creator of DiffGuard, an open-source AI code review platform."
+    />
+    <meta name="theme-color" content="#07070c" />
+    <meta name="author" content="Prajjwal Rakesh Chauhan" />
+    <link rel="canonical" href="https://personal-portfolio-website-silk.vercel.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://personal-portfolio-website-silk.vercel.app/" />
+    <meta property="og:title" content="Prajjwal Chauhan · Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full Stack Developer shipping AI-powered products: DiffGuard, AgentElephant, HelloStores, and WhatsApp-native sales tools."
+    />
+    <meta property="og:image" content="https://personal-portfolio-website-silk.vercel.app/assets/og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="./assets/portrait-dark.webp" />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      document.documentElement.classList.add("js");
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Prajjwal Rakesh Chauhan",
+        "jobTitle": "Full Stack Developer",
+        "worksFor": { "@type": "Organization", "name": "Caco Innovations", "url": "https://www.caco.info/" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Noida", "addressRegion": "UP", "addressCountry": "IN" },
+        "email": "mailto:prajjwalforwork@gmail.com",
+        "url": "https://personal-portfolio-website-silk.vercel.app/",
+        "sameAs": ["https://github.com/PrajjwalR", "https://www.linkedin.com/in/prajjwal-r-chauhan-59b580240/"]
+      }
+    </script>
   </head>
   <body>
-    <nav id="desktop-nav">
-      <div class="logo">Prajjwal Chauhan</div>
-      <div>
-        <ul class="nav-links">
+    <!-- Icon sprite -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></g></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3v14m0 0-6-6m6 6 6-6M5 21h14"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></g></symbol>
+        <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></g></symbol>
+        <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></g></symbol>
+        <symbol id="i-badge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></g></symbol>
+        <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c.4 4.6 2.9 7.6 8 8-5.1.4-7.6 3.4-8 8-.4-4.6-2.9-7.6-8-8 5.1-.4 7.6-3.4 8-8Z"/></symbol>
+      </defs>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Intro curtain -->
+    <div class="intro" aria-hidden="true">
+      <div class="intro__mark"><span>P</span><span>C</span></div>
+    </div>
+
+    <!-- Ambient background -->
+    <div class="ambient" aria-hidden="true">
+      <div class="blob blob--1"></div>
+      <div class="blob blob--2"></div>
+      <div class="blob blob--3"></div>
+      <div class="grid-overlay"></div>
+      <div class="grain"></div>
+    </div>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="nav" id="top">
+      <nav class="nav__inner" aria-label="Primary">
+        <a href="#hero" class="nav__logo" aria-label="Prajjwal Chauhan, back to top">
+          <span class="nav__logo-mark">PC</span>
+          <span class="nav__logo-text">Prajjwal<span class="dot">.</span></span>
+        </a>
+        <ul class="nav__links" id="nav-links">
           <li><a href="#about">About</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-      </div>
-    </nav>
-    <nav id="hamburger-nav">
-      <div class="logo">Prajjwal Chauhan</div>
-      <div class="hamburger-menu">
-        <div class="hamburger-icon" onclick="toggleMenu()">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="menu-links">
-          <li><a href="#about" onclick="toggleMenu()">About</a></li>
-          <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
-          <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
-          <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-        </div>
-      </div>
-    </nav>
-
-    <!-- Sections -->
-
-    <!-- Profile Section -->
-
-    <section id="profile">
-      <div class="section_pic-container">
-        <img src="./assets/profile-pic.png" alt="Prajjwal's profile picture" />
-      </div>
-      <div class="section_text">
-        <p class="section_text_p1">Hello, I,m</p>
-        <h1 class="title">Prajjwal Chauhan</h1>
-        <p class="section_text_p2">Full Stack Web Engineer</p>
-        <p class="company-link"><a href="https://kelsa.io" >@Kelsa.io</a></p>
-        <div class="btn-container">
-          <button class="btn btn-color-2" onclick="window.open('./assets/Prajjwal_Chauhan_Resume.pdf', '_blank')">Download CV</button>
-          <button class="btn btn-color-1" onclick="location.href='./#contact'">
-            Contact Info
+        <div class="nav__actions">
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to light theme">
+            <svg class="i i-sun"><use href="#i-sun" /></svg>
+            <svg class="i i-moon"><use href="#i-moon" /></svg>
+          </button>
+          <a class="btn btn--sm btn--primary nav__cta" href="./assets/Prajjwal_Chauhan_Resume.pdf" target="_blank" rel="noopener">
+            Resume
+            <svg class="i"><use href="#i-down" /></svg>
+          </a>
+          <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <span></span><span></span>
           </button>
         </div>
-        <div id="socials-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="My Linkedin Profile"
-            class="icon"
-            onclick="location.href='https://www.linkedin.com/in/prajjwal-r-chauhan-59b580240/'"
-          />
-          <img
-            src="./assets/github.png"
-            alt="My Github Profile"
-            class="icon"
-            onclick="location.href='https://github.com/PrajjwalR'"
-          />
-        </div>
-      </div>
-    </section>
+      </nav>
+    </header>
 
-    <!-- About Section -->
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <a class="status-pill" href="https://www.caco.info/" target="_blank" rel="noopener" data-hero>
+              <span class="status-pill__dot"></span>
+              <span>Full Stack Developer at <strong>Caco Innovations</strong></span>
+              <svg class="i"><use href="#i-arrow" /></svg>
+            </a>
 
-    <section id="about">
-      <p class="section_text_p1">Get To Know More</p>
-      <h1 class="title">About Me</h1>
-      <div class="section-container">
-        <div class="section_pic-container">
-          <img
-            src="./assets/about-picc.png"
-            alt="Profile Picture"
-            class="about-pic"
-          />
-        </div>
-        <div class="about-details-container">
-          <div class="about-container">
-            <div class="details-container">
-              <img
-                src="./assets/experience.png"
-                alt="Experience Icon"
-                class="icon"
-              />
-              <h3>Experience</h3>
-              <p>
-                1 year+ of <br />
-                Full Stack Development Skills
-              </p>
-            </div>
-            <div class="details-container">
-              <img
-                src="./assets/education.png"
-                alt="Education Icon"
-                class="icon"
-              />
-              <h3>Education</h3>
-              <p>
-                B.A. Bachelors Degree
-                <br />
-                In History
-              </p>
-            </div>
-          </div>
-          <div class="text-container">
-            <p>
-              Hi! I'm Prajjwal Rakesh Chauhan, a passionate full-stack web developer with a background in front-end technologies and a keen interest in creating dynamic and responsive web applications. I thrive on turning complex problems into simple, beautiful solutions. With a strong foundation in HTML, CSS, JavaScript, and frameworks like React and Vue.js, I enjoy collaborating with teams to build user-friendly experiences.
+            <h1 class="hero__title" id="hero-title">
+              <span class="line"><span class="word" data-hero>Hi, I'm</span></span>
+              <span class="line"><span class="word gradient-text" data-hero>Prajjwal</span></span>
+              <span class="line"><span class="word" data-hero>Chauhan<span class="accent-dot">.</span></span></span>
+            </h1>
+
+            <p class="hero__role" data-hero>
+              <span class="hero__role-static">I build</span>
+              <span class="rotator">
+                <span class="rotator__text" id="rotator">AI-powered products</span><span class="caret" aria-hidden="true"></span>
+              </span>
             </p>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow Icon"
-        class="icon arrow"
-        onclick="location.href='./#experience'"
-      />
-    </section>
 
-    <!-- Experience Section -->
+            <p class="hero__lede" data-hero>
+              Full Stack Developer shipping real products end to end: e-commerce operations, HR &amp; payroll,
+              AI video and social scheduling, and WhatsApp-native sales tools. Fluent in
+              <em>React, Next.js, Node.js</em> and AI-assisted development.
+            </p>
 
-    <section id="experience">
-      <p class="section_text_p1">Explore My</p>
-      <h1 class="title">Experience</h1>
-      <div class="experience-details-container">
-        <div class="about-container">
-          <div class="details-container">
-            <h2 class="experience-sub-title">Frontend Deveopment</h2>
-            <div class="article-container">
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience Icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>HTML</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience Icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>CSS</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience Icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Bootstrap</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience Icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Tailwind</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience Icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>JavaScript</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience Icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>ReactJs</h3>
-                  <p>Experienced</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience Icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>VueJs</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience Icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Python</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience Icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>MySQL</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience Icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>MongoDB</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience Icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>WXT Framwork</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
-              <article>
-                <img
-                  src="./assets/checkmark.png"
-                  alt="Experience Icon"
-                  class="icon"
-                />
-                <div>
-                  <h3>Git</h3>
-                  <p>Intermediate</p>
-                </div>
-              </article>
+            <div class="hero__cta" data-hero>
+              <a class="btn btn--primary magnetic" href="#projects">
+                <span>View my work</span>
+                <svg class="i"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="btn btn--ghost magnetic" href="./assets/Prajjwal_Chauhan_Resume.pdf" target="_blank" rel="noopener">
+                <span>Download CV</span>
+                <svg class="i"><use href="#i-down" /></svg>
+              </a>
             </div>
-          </div>
-        </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow Icon"
-        class="icon arrow"
-        onclick="location.href='./#projects'"
-      />
-    </section>
 
-    <!-- Projects Section -->
-
-    <section id="projects">
-      <p class="section_text_p1">Browse My Recent</p>
-      <h1 class="title">Projects</h1>
-      <div class="experience-details-container">
-        <div class="about-container">
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-1.png"
-                alt="Project 1"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Resume Builder App</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Akashgupta857/carbon-neutral-coders_022'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://thunderous-blini-f41e4c.netlify.app/'"
-              >
-                Live Demo
-              </button>
+            <div class="hero__meta" data-hero>
+              <span class="meta-item"><svg class="i"><use href="#i-pin" /></svg> Noida, India · Remote</span>
+              <span class="meta-sep" aria-hidden="true"></span>
+              <a class="social" href="https://github.com/PrajjwalR" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg class="i"><use href="#i-github" /></svg>
+              </a>
+              <a class="social" href="https://www.linkedin.com/in/prajjwal-r-chauhan-59b580240/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <svg class="i"><use href="#i-linkedin" /></svg>
+              </a>
+              <a class="social" href="mailto:prajjwalforwork@gmail.com" aria-label="Email">
+                <svg class="i"><use href="#i-mail" /></svg>
+              </a>
             </div>
           </div>
 
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-2.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Linkedin Ai-messaging Extension</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/PrajjwalR/WXT-linkedin-AiMessagingApk'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/PrajjwalR/WXT-linkedin-AiMessagingApk/blob/master/README.md'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div>
-
-          <!-- <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-2.png"
-                alt="Project 2"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Resume Builder <br> App</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/Akashgupta857/carbon-neutral-coders_022'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://6702e693ef9caab567b2ac54--zingy-longma-10b25b.netlify.app/'"
-              >
-                Live Demo
-              </button>
-            </div>
-          </div> -->
-          <div class="details-container color-container">
-            <div class="article-container">
-              <img
-                src="./assets/project-3.png"
-                alt="Project 3"
-                class="project-img"
-              />
-            </div>
-            <h2 class="experience-sub-title project-title">Web-Confrencing App</h2>
-            <div class="btn-container">
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://github.com/PrajjwalR/freedom-developers-005'"
-              >
-                Github
-              </button>
-              <button
-                class="btn btn-color-2 project-btn"
-                onclick="location.href='https://669cfa149b863d149d4addfc--calm-griffin-225933.netlify.app/'"
-              >
-                Live Demo
-              </button>
+          <div class="hero__visual" data-hero>
+            <div class="portrait tilt" data-tilt>
+              <div class="portrait__ring" aria-hidden="true"></div>
+              <div class="portrait__frame">
+                <img
+                  src="./assets/portrait-dark.webp"
+                  alt="Portrait of Prajjwal Chauhan"
+                  width="800"
+                  height="1000"
+                  fetchpriority="high"
+                />
+              </div>
+              <div class="float-chip float-chip--a">
+                <span class="float-chip__k">3000+</span>
+                <span class="float-chip__v">users onboarded<br />via WhatsApp login</span>
+              </div>
+              <div class="float-chip float-chip--b">
+                <svg class="i"><use href="#i-spark" /></svg>
+                <span class="float-chip__v">Shipping <strong>4 products</strong><br />at Caco Innovations</span>
+              </div>
+              <div class="float-chip float-chip--c">
+                <span class="code-dot"></span><code>git push --ship</code>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <img
-        src="./assets/arrow.png"
-        alt="Arrow Icon"
-        class="icon arrow"
-        onclick="location.href='./#contact'"
-      />
-    </section>
 
-    <!-- Contact Section -->
+        <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+          <span class="scroll-cue__mouse"><span></span></span>
+        </a>
+      </section>
 
-    <section id="contact">
-      <p class="section_text_p1">Get in Touch with Me</p>
-      <h1 class="title">Contact Me</h1>
-      <div class="contact-info-upper-container">
-        <div class="contact-info-container">
-          <img
-            src="./assets/email.png"
-            alt="Email Icon"
-            class="icon contact-icon"
-          />
-          <p><a href="mailto:prajjwalforwork@gmail.com">@PrajjwalForWork</a></p>
-        </div>
-        <div class="contact-info-container">
-          <img
-            src="./assets/linkedin.png"
-            alt="LinkedIn Icon"
-            class="icon contact-icon"
-          />
-          <p>
-            <a href="https://www.linkedin.com/in/prajjwal-r-chauhan-59b580240/"
-              >LinkedIn</a
-            >
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-
-    <footer>
-      <nav>
-        <div class="nav-links-container">
-          <ul class="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
+      <!-- Marquee -->
+      <div class="marquee" role="region" aria-label="Technologies I work with">
+        <div class="marquee__track">
+          <ul class="marquee__list">
+            <li>React</li><li>Next.js</li><li>TypeScript</li><li>Node.js</li><li>Fastify</li><li>PostgreSQL</li>
+            <li>Ruby on Rails</li><li>Meta API</li><li>Webhooks</li><li>Gemini API</li><li>Claude API</li>
+            <li>Firebase</li><li>Vue.js</li><li>WXT</li><li>Tailwind</li><li>MongoDB</li><li>Vercel</li><li>Figma</li>
+          </ul>
+          <ul class="marquee__list" aria-hidden="true">
+            <li>React</li><li>Next.js</li><li>TypeScript</li><li>Node.js</li><li>Fastify</li><li>PostgreSQL</li>
+            <li>Ruby on Rails</li><li>Meta API</li><li>Webhooks</li><li>Gemini API</li><li>Claude API</li>
+            <li>Firebase</li><li>Vue.js</li><li>WXT</li><li>Tailwind</li><li>MongoDB</li><li>Vercel</li><li>Figma</li>
           </ul>
         </div>
-      </nav>
-      <p>Copyright &#169; 2024 Prajjwal Chauhan</p>
+      </div>
+
+      <!-- About -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="eyebrow"><span class="eyebrow__num">01</span> About</span>
+            <h2 class="section__title" id="about-title">
+              Turning messy business problems into <em>clean, shipped</em> software.
+            </h2>
+          </header>
+
+          <div class="bento">
+            <article class="card bento__bio reveal spotlight">
+              <p class="lead">
+                I'm <strong>Prajjwal Rakesh Chauhan</strong>, a Full Stack Developer based in Noida, working remotely
+                with <a class="inline-link" href="https://www.caco.info/" target="_blank" rel="noopener">Caco Innovations</a>.
+              </p>
+              <p>
+                I build products end to end: dashboards that run multi-store e-commerce, internal HR and payroll
+                systems, AI video pipelines, and WhatsApp platforms that let sales teams manage Shopify and
+                WooCommerce from a chat. Before that, at <a class="inline-link" href="https://kelsa.io/" target="_blank" rel="noopener">Kelsa.io</a>,
+                I shipped passwordless WhatsApp login that replaced OTPs for 3000+ users.
+              </p>
+              <p>
+                I lean on AI-powered development (Cursor, Gemini, Claude) to move fast, and on evidence, tests and
+                validation to keep what I ship reliable.
+              </p>
+            </article>
+
+            <article class="card stat reveal spotlight">
+              <span class="stat__num"><span data-count="3000">3000</span>+</span>
+              <span class="stat__label">users authenticated with WhatsApp login, no OTP</span>
+            </article>
+
+            <article class="card stat reveal spotlight">
+              <span class="stat__num"><span data-count="4">4</span></span>
+              <span class="stat__label">products in active development at Caco Innovations</span>
+            </article>
+
+            <article class="card stat reveal spotlight">
+              <span class="stat__num">#<span data-count="1">1</span></span>
+              <span class="stat__label">rank in the web development class at Masai School (50+ students)</span>
+            </article>
+
+            <article class="card portrait-card reveal spotlight">
+              <img src="./assets/portrait-light.webp" alt="Prajjwal Chauhan smiling" width="433" height="577" loading="lazy" />
+              <div class="portrait-card__caption">
+                <svg class="i"><use href="#i-pin" /></svg> Noida, UP · India
+              </div>
+            </article>
+
+            <article class="card now reveal spotlight">
+              <span class="card__kicker"><span class="pulse"></span> Now building</span>
+              <ul class="now__list">
+                <li><a href="https://www.hellostores.in/" target="_blank" rel="noopener">HelloStores</a><span>E-commerce ops</span></li>
+                <li><span class="now__name">HRhub</span><span>HR &amp; payroll</span></li>
+                <li><a href="https://agentelephant.vercel.app/" target="_blank" rel="noopener">AgentElephant</a><span>AI video + social</span></li>
+                <li><a href="https://chromewebstore.google.com/detail/whatsapp-sales-support/mphbdpjpbmcoedmclchckkhmebhdnmil" target="_blank" rel="noopener">WhatsApp Sales Support</a><span>Chrome extension</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="section" id="experience" aria-labelledby="exp-title">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="eyebrow"><span class="eyebrow__num">02</span> Experience</span>
+            <h2 class="section__title" id="exp-title">Where I've been <em>shipping</em>.</h2>
+          </header>
+
+          <div class="timeline">
+            <div class="timeline__line" aria-hidden="true"><span class="timeline__fill"></span></div>
+
+            <!-- Caco Innovations -->
+            <div class="tl-item reveal">
+              <span class="tl-item__node tl-item__node--live" aria-hidden="true"></span>
+              <article class="card tl-card spotlight">
+                <header class="tl-card__head">
+                  <div>
+                    <h3 class="tl-card__role">Full Stack Developer</h3>
+                    <a class="tl-card__company" href="https://www.caco.info/" target="_blank" rel="noopener">
+                      Caco Innovations <svg class="i"><use href="#i-arrow" /></svg>
+                    </a>
+                  </div>
+                  <div class="tl-card__meta">
+                    <span class="badge badge--live"><span class="pulse"></span> Present</span>
+                    <span class="tl-card__place">Remote</span>
+                  </div>
+                </header>
+
+                <p class="tl-card__intro">Building four products across e-commerce, HR, AI media and conversational sales.</p>
+
+                <div class="products">
+                  <a class="product" href="https://www.hellostores.in/" target="_blank" rel="noopener">
+                    <span class="product__name">HelloStores <svg class="i"><use href="#i-arrow" /></svg></span>
+                    <span class="product__desc">Multi-store e-commerce operations dashboard for products, orders, subscriptions and payouts.</span>
+                  </a>
+                  <div class="product">
+                    <span class="product__name">HRhub</span>
+                    <span class="product__desc">Internal HR and payroll hub with recruitment, attendance, and finance/accounting modules.</span>
+                  </div>
+                  <a class="product" href="https://agentelephant.vercel.app/" target="_blank" rel="noopener">
+                    <span class="product__name">AgentElephant <svg class="i"><use href="#i-arrow" /></svg></span>
+                    <span class="product__desc">End-to-end AI video creation and multi-platform social scheduling.</span>
+                  </a>
+                  <a class="product" href="https://chromewebstore.google.com/detail/whatsapp-sales-support/mphbdpjpbmcoedmclchckkhmebhdnmil" target="_blank" rel="noopener">
+                    <span class="product__name">WhatsApp Sales Support <svg class="i"><use href="#i-arrow" /></svg></span>
+                    <span class="product__desc">White-label WhatsApp platform for sales teams, managing Shopify, WooCommerce and more through WhatsApp.</span>
+                  </a>
+                </div>
+
+                <ul class="tags" aria-label="Tech stack">
+                  <li>React</li><li>Next.js</li><li>JavaScript</li><li>PostgreSQL</li><li>Webhooks</li><li>Meta API</li><li>AI-Powered Development</li><li>Cursor IDE</li>
+                </ul>
+              </article>
+            </div>
+
+            <!-- Kelsa -->
+            <div class="tl-item reveal">
+              <span class="tl-item__node" aria-hidden="true"></span>
+              <article class="card tl-card spotlight">
+                <header class="tl-card__head">
+                  <div>
+                    <h3 class="tl-card__role">Full Stack Developer</h3>
+                    <a class="tl-card__company" href="https://kelsa.io/" target="_blank" rel="noopener">
+                      Kelsa.io <svg class="i"><use href="#i-arrow" /></svg>
+                    </a>
+                  </div>
+                  <div class="tl-card__meta">
+                    <span class="badge">Dec 2024 – Mar 2025</span>
+                    <span class="tl-card__place">Bangalore</span>
+                  </div>
+                </header>
+
+                <h4 class="tl-card__project">WhatsApp Authentication Without OTP</h4>
+                <ul class="bullets">
+                  <li>Built a passwordless WhatsApp login system using Ruby on Rails, Meta's API and AI-assisted development in Cursor, enabling secure authentication without OTP.</li>
+                  <li>Automated phone number and user ID verification through webhooks, removing the need for OTP or manual input.</li>
+                  <li>Improved login success rate and onboarding, helping <strong>3000+ users</strong> authenticate seamlessly after launch.</li>
+                </ul>
+
+                <ul class="tags" aria-label="Tech stack">
+                  <li>Ruby on Rails</li><li>JavaScript</li><li>PostgreSQL</li><li>Webhooks</li><li>Meta API</li><li>AI-Powered Development</li><li>Cursor IDE</li>
+                </ul>
+              </article>
+            </div>
+
+            <!-- Masai -->
+            <div class="tl-item reveal">
+              <span class="tl-item__node" aria-hidden="true"></span>
+              <article class="card tl-card tl-card--compact spotlight">
+                <header class="tl-card__head">
+                  <div>
+                    <h3 class="tl-card__role">Full Stack Web Development</h3>
+                    <span class="tl-card__company tl-card__company--plain">Masai School</span>
+                  </div>
+                  <div class="tl-card__meta">
+                    <span class="badge badge--gold"><svg class="i"><use href="#i-trophy" /></svg> 1st Rank</span>
+                    <span class="tl-card__place">Bangalore</span>
+                  </div>
+                </header>
+                <p class="tl-card__intro">Intensive full stack program. Ranked first in the web development class among 50+ students.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section class="section" id="projects" aria-labelledby="proj-title">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="eyebrow"><span class="eyebrow__num">03</span> Selected work</span>
+            <h2 class="section__title" id="proj-title">Products I've <em>designed, built and deployed</em>.</h2>
+          </header>
+
+          <div class="projects">
+            <!-- DiffGuard -->
+            <article class="project reveal">
+              <a class="project__media tilt" data-tilt href="https://diff-guard.vercel.app/" target="_blank" rel="noopener" aria-label="Open DiffGuard live demo">
+                <div class="browser">
+                  <div class="browser__bar"><i></i><i></i><i></i><span>diff-guard.vercel.app</span></div>
+                  <img src="./assets/projects/diffguard.webp" alt="DiffGuard landing page showing an AI code review of a diff" width="1200" height="750" loading="lazy" />
+                </div>
+                <div class="project__glow" style="--glow: #6366f1"></div>
+              </a>
+              <div class="project__body">
+                <span class="project__kicker">Open source · AI code review</span>
+                <h3 class="project__title">DiffGuard</h3>
+                <p class="project__desc">
+                  An AI-powered code review platform that analyzes code changes, flags likely bugs and security
+                  vulnerabilities, and backs every finding with evidence from the code.
+                </p>
+                <ul class="bullets bullets--tight">
+                  <li>Multi-file, context-aware analysis and per-finding investigation across connected files.</li>
+                  <li>Gemini and Anthropic Claude integration with a Bring Your Own Key model.</li>
+                  <li>Firebase Auth with email verification, Google sign-in, password recovery and protected API routes.</li>
+                  <li>Node.js + TypeScript + Fastify backend with request validation and rate limiting, deployed on Vercel with CI.</li>
+                </ul>
+                <ul class="tags" aria-label="Tech stack">
+                  <li>React</li><li>TypeScript</li><li>Vite</li><li>Fastify</li><li>Firebase</li><li>Gemini</li><li>Claude</li><li>GitHub Actions</li>
+                </ul>
+                <div class="project__links">
+                  <a class="btn btn--primary btn--sm magnetic" href="https://diff-guard.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="i"><use href="#i-arrow" /></svg></a>
+                  <a class="btn btn--ghost btn--sm magnetic" href="https://github.com/PrajjwalR/DiffGuard" target="_blank" rel="noopener"><svg class="i"><use href="#i-github" /></svg> Source</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- AgentElephant -->
+            <article class="project project--flip reveal">
+              <a class="project__media tilt" data-tilt href="https://agentelephant.vercel.app/" target="_blank" rel="noopener" aria-label="Open AgentElephant">
+                <div class="browser">
+                  <div class="browser__bar"><i></i><i></i><i></i><span>agentelephant.vercel.app</span></div>
+                  <img src="./assets/projects/agentelephant.webp" alt="AgentElephant hero: one calendar, every platform" width="1200" height="750" loading="lazy" />
+                </div>
+                <div class="project__glow" style="--glow: #22c55e"></div>
+              </a>
+              <div class="project__body">
+                <span class="project__kicker">Marketing tool · AI video</span>
+                <h3 class="project__title">AgentElephant</h3>
+                <p class="project__desc">
+                  End-to-end AI video creation and multi-platform social scheduling. One calendar to plan, generate
+                  and publish content to Instagram, Facebook, LinkedIn, YouTube and X.
+                </p>
+                <ul class="bullets bullets--tight">
+                  <li>AI-generated video pipeline with programmatic rendering.</li>
+                  <li>Unified posting calendar with scheduling across social platforms.</li>
+                  <li>Background jobs and auth on a modern Next.js + TypeScript stack.</li>
+                </ul>
+                <ul class="tags" aria-label="Tech stack">
+                  <li>Next.js</li><li>TypeScript</li><li>Remotion</li><li>Supabase</li><li>Gemini</li><li>Inngest</li><li>Tailwind</li>
+                </ul>
+                <div class="project__links">
+                  <a class="btn btn--primary btn--sm magnetic" href="https://agentelephant.vercel.app/" target="_blank" rel="noopener">Visit app <svg class="i"><use href="#i-arrow" /></svg></a>
+                  <a class="btn btn--ghost btn--sm magnetic" href="https://github.com/PrajjwalR/marketing-hub" target="_blank" rel="noopener"><svg class="i"><use href="#i-github" /></svg> Source</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- JobMatch AI -->
+            <article class="project reveal">
+              <a class="project__media tilt" data-tilt href="https://job-match-ai-wine.vercel.app/" target="_blank" rel="noopener" aria-label="Open JobMatch AI live demo">
+                <div class="browser">
+                  <div class="browser__bar"><i></i><i></i><i></i><span>job-match-ai-wine.vercel.app</span></div>
+                  <img src="./assets/projects/jobmatch.webp" alt="JobMatch AI landing page: supercharge your resume with AI" width="1200" height="750" loading="lazy" />
+                </div>
+                <div class="project__glow" style="--glow: #3b82f6"></div>
+              </a>
+              <div class="project__body">
+                <span class="project__kicker">Full stack · AI career tool</span>
+                <h3 class="project__title">JobMatch AI</h3>
+                <p class="project__desc">
+                  An AI-powered job matching web app with resume analysis and enhancement, built as a full stack
+                  product from REST API to responsive UI.
+                </p>
+                <ul class="bullets bullets--tight">
+                  <li>React + TypeScript + Vite frontend; Node.js, Express and MongoDB backend.</li>
+                  <li>Resume analysis, AI suggestions and job match scoring over RESTful APIs.</li>
+                  <li>Frontend on Vercel, backend on Render: responsive, scalable and production-ready.</li>
+                </ul>
+                <ul class="tags" aria-label="Tech stack">
+                  <li>React</li><li>TypeScript</li><li>Vite</li><li>Node.js</li><li>Express</li><li>MongoDB</li><li>Render</li>
+                </ul>
+                <div class="project__links">
+                  <a class="btn btn--primary btn--sm magnetic" href="https://job-match-ai-wine.vercel.app/" target="_blank" rel="noopener">Live demo <svg class="i"><use href="#i-arrow" /></svg></a>
+                  <a class="btn btn--ghost btn--sm magnetic" href="https://github.com/PrajjwalR/JobMatchAI" target="_blank" rel="noopener"><svg class="i"><use href="#i-github" /></svg> Source</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Shipped at work -->
+          <div class="shipped">
+            <h3 class="shipped__title reveal">Also shipped at Caco Innovations</h3>
+            <div class="shipped__grid">
+              <a class="mini card spotlight reveal" href="https://www.hellostores.in/" target="_blank" rel="noopener">
+                <div class="mini__img"><img src="./assets/projects/hellostores.webp" alt="HelloStores website hero" width="1200" height="750" loading="lazy" /></div>
+                <div class="mini__body">
+                  <h4>HelloStores <svg class="i"><use href="#i-arrow" /></svg></h4>
+                  <p>Multi-store e-commerce operations: products, orders, subscriptions and payouts in one dashboard.</p>
+                </div>
+              </a>
+              <a class="mini card spotlight reveal" href="https://chromewebstore.google.com/detail/whatsapp-sales-support/mphbdpjpbmcoedmclchckkhmebhdnmil" target="_blank" rel="noopener">
+                <div class="mini__img"><img src="./assets/projects/whatsapp.webp" alt="WhatsApp Sales Support extension side panel inside WhatsApp Web" width="1188" height="744" loading="lazy" /></div>
+                <div class="mini__body">
+                  <h4>WhatsApp Sales Support <svg class="i"><use href="#i-arrow" /></svg></h4>
+                  <p>White-label Chrome extension: CRM, Shopify and WooCommerce tools right inside WhatsApp Web.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section class="section" id="skills" aria-labelledby="skills-title">
+        <div class="container">
+          <header class="section__head reveal">
+            <span class="eyebrow"><span class="eyebrow__num">04</span> Toolkit</span>
+            <h2 class="section__title" id="skills-title">The stack I <em>reach for</em>.</h2>
+          </header>
+
+          <div class="skills">
+            <div class="card skill-group reveal spotlight">
+              <h3>Frontend</h3>
+              <ul class="chips">
+                <li>React.js</li><li>Next.js</li><li>Vue.js</li><li>JavaScript</li><li>TypeScript</li><li>HTML</li><li>CSS</li><li>Tailwind</li><li>Bootstrap</li><li>WXT Extension Framework</li>
+              </ul>
+            </div>
+            <div class="card skill-group reveal spotlight">
+              <h3>Backend &amp; Data</h3>
+              <ul class="chips">
+                <li>Node.js</li><li>Express</li><li>Fastify</li><li>Ruby on Rails</li><li>Python 3</li><li>PostgreSQL</li><li>MySQL</li><li>MongoDB</li><li>Firebase</li><li>Webhooks</li>
+              </ul>
+            </div>
+            <div class="card skill-group reveal spotlight">
+              <h3>AI &amp; Integrations</h3>
+              <ul class="chips">
+                <li>AI Tools &amp; APIs</li><li>Gemini API</li><li>Anthropic Claude API</li><li>AI-Powered Development</li><li>Cursor IDE</li><li>Meta / WhatsApp API</li>
+              </ul>
+            </div>
+            <div class="card skill-group reveal spotlight">
+              <h3>Tooling &amp; Design</h3>
+              <ul class="chips">
+                <li>Git</li><li>GitHub Actions</li><li>Vercel</li><li>Render</li><li>Figma</li><li>Data Structures &amp; Algorithms</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="awards">
+            <article class="card award reveal spotlight">
+              <span class="award__icon"><svg class="i"><use href="#i-trophy" /></svg></span>
+              <div>
+                <h3>1st Rank · Masai School</h3>
+                <p>Built efficient algorithms and optimized data structures to finish first in the web development class among 50+ students.</p>
+              </div>
+            </article>
+            <article class="card award reveal spotlight">
+              <span class="award__icon"><svg class="i"><use href="#i-badge" /></svg></span>
+              <div>
+                <h3>HackerRank · SQL</h3>
+                <p>Certified in SQL (Basic) and SQL (Intermediate).</p>
+              </div>
+            </article>
+            <article class="card award reveal spotlight">
+              <span class="award__icon"><svg class="i"><use href="#i-cap" /></svg></span>
+              <div>
+                <h3>Bundelkhand University</h3>
+                <p>Bachelor of Arts, 80% · Jhansi · Aug 2019 – Aug 2022</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section contact" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="contact__card reveal">
+            <div class="contact__aurora" aria-hidden="true"></div>
+            <span class="eyebrow"><span class="eyebrow__num">05</span> Contact</span>
+            <h2 class="contact__title" id="contact-title">
+              Let's build something<br /><em class="gradient-text">people love to use.</em>
+            </h2>
+            <p class="contact__sub">Open to full stack roles, freelance builds and interesting AI products.</p>
+
+            <div class="contact__actions">
+              <a class="btn btn--primary btn--lg magnetic" href="mailto:prajjwalforwork@gmail.com">
+                <svg class="i"><use href="#i-mail" /></svg>
+                <span>prajjwalforwork@gmail.com</span>
+              </a>
+              <button class="btn btn--ghost btn--lg magnetic" type="button" id="copy-email" data-email="prajjwalforwork@gmail.com">
+                <svg class="i"><use href="#i-copy" /></svg>
+                <span>Copy email</span>
+              </button>
+            </div>
+
+            <ul class="contact__links">
+              <li><a href="tel:+919079123050"><svg class="i"><use href="#i-phone" /></svg> +91 90791 23050</a></li>
+              <li><a href="https://www.linkedin.com/in/prajjwal-r-chauhan-59b580240/" target="_blank" rel="noopener"><svg class="i"><use href="#i-linkedin" /></svg> LinkedIn</a></li>
+              <li><a href="https://github.com/PrajjwalR" target="_blank" rel="noopener"><svg class="i"><use href="#i-github" /></svg> GitHub</a></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© <span id="year">2026</span> Prajjwal Rakesh Chauhan</span>
+        <span class="footer__made">Designed &amp; hand-coded. No frameworks were harmed.</span>
+        <a href="#hero" class="footer__top">Back to top ↑</a>
+      </div>
     </footer>
 
-    <script src="main.js"></script>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./script.js" defer></script>
   </body>
 </html>
